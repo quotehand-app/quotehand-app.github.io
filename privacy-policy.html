@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://quotehand-app.github.io/privacy-policy.html">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <title>Quotehand Privacy Policy</title>
+  <meta name="description" content="Quotehand privacy policy: no account, no cloud, no ads, no analytics. Your business data stays on your phone.">
+  <style>@font-face{font-family:'Orbitron';font-style:normal;font-display:swap;font-weight:400 900;src:url(assets/fonts/orbitron-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Source Serif 4';font-style:normal;font-display:swap;font-weight:200 900;src:url(assets/fonts/source-serif-4-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+<style>
+  :root {
+    --bg: #0A0F1A;
+    --purple: #6F8FD0;
+    --purple-dim: #3E5FA3;
+    --paper: #F7F5F1;
+    --ink: #1c1a22;
+    --ink-soft: #4a4658;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(111,143,208,0.15), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(111,143,208,0.08), transparent 45%);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.7;
+  }
+  header { padding: 64px 24px 48px; text-align: center; }
+  .wordmark { font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 0.08em; font-size: 1.6rem; color: var(--purple); text-transform: uppercase; }
+  .eyebrow { font-family: 'Orbitron', sans-serif; font-weight: 600; letter-spacing: 0.22em; font-size: 0.7rem; text-transform: uppercase; color: #9AA8C8; margin-top: 14px; }
+  .updated { color: #6B7690; font-size: 0.85rem; margin-top: 6px; font-family: 'Source Serif 4', Georgia, serif; }
+  main { max-width: 760px; margin: 0 auto 80px; padding: 0 20px; }
+  .paper { background: var(--paper); border-radius: 14px; padding: 48px 44px 56px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55); }
+  .lede { font-size: 1.08rem; color: var(--ink-soft); border-left: 3px solid var(--purple); padding-left: 20px; margin: 0 0 40px; }
+  h2 { font-family: 'Orbitron', sans-serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--purple-dim); margin: 40px 0 14px; padding-top: 8px; }
+  h2:first-of-type { margin-top: 0; }
+  p { margin: 0 0 16px; }
+  ul { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  .callout { background: #E9EEFB; border: 1px solid #D2DCF0; border-radius: 10px; padding: 18px 20px; margin: 24px 0; font-size: 0.97rem; }
+  .callout strong { color: var(--purple-dim); }
+  a { color: var(--purple-dim); }
+  footer { text-align: center; padding: 40px 20px 60px; color: #6B7690; font-size: 0.85rem; }
+  footer a { color: var(--purple); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 600px) { .paper { padding: 32px 24px 40px; } header { padding: 48px 20px 36px; } }
+  /* Pinned shield watermark: same treatment as the Quotehand home page (index.html). Logo used as supplied. */
+  .shield-watermark { position: fixed; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
+  .shield-watermark img { width: min(70vw, 460px); height: auto; opacity: 0.32; }
+  .shield-watermark::before { content: ""; position: absolute; inset: 0; background: rgba(10,15,26,0.15); z-index: 1; }
+  .shield-watermark::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(10,15,26,0) 0%, rgba(10,15,26,0.4) 68%, rgba(10,15,26,0.82) 100%); z-index: 1; }
+  header, main, footer { position: relative; z-index: 1; }
+  header div, footer { text-shadow: 0 2px 16px rgba(10,15,26,0.95), 0 1px 3px rgba(10,15,26,0.9); }
+  .updated, footer { color: #A9B4CC; }
+  /* Dark card to match the Quotehand site (preview) */
+  .paper { background: rgba(18,26,43,0.70); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); color: #E6EAF2; }
+  .lede { color: #BEC8DD; }
+  h2 { color: #A9C1F0; }
+  .callout { background: rgba(111,143,208,0.14); border-color: rgba(111,143,208,0.35); color: #E6EAF2; }
+  .callout strong { color: #A9C1F0; }
+  a { color: #A9C1F0; }
+</style>
+</head>
+<body>
+  <div class="shield-watermark" aria-hidden="true"><img src="assets/quotehand_logo.webp" alt=""></div>
+  <header>
+    <div class="wordmark"><a href="./" style="color:inherit;text-decoration:none;">Quotehand</a></div>
+    <div class="eyebrow">Privacy Policy</div>
+    <div class="updated">Last updated: November 28, 2026</div>
+  </header>
+  <main>
+    <div class="paper">
+      <p class="lede">Quotehand is built to keep your business information on your phone. This page explains exactly what the app stores, where it goes, and what it doesn't do.</p>
+      <h2>The short version</h2>
+      <div class="callout"><strong>Quotehand does not collect or sell your data.</strong> There is no account, no Quotehand server, no ads and no analytics. Your quotes, invoices, clients and photos stay on your phone unless you choose to share or back them up.</div>
+      <h2>What information Quotehand stores</h2>
+      <p>Quotehand stores what you enter into the app, on your phone:</p>
+      <ul>
+        <li>Your business details (shown on your quotes and invoices)</li>
+        <li>Clients and their details that you enter, with their quote and invoice history</li>
+        <li>Quotes, invoices, line items, trade presets, payments and receipts</li>
+        <li>Job photos you add to quotes</li>
+        <li>App settings, including which Quinn tip guide you picked</li>
+      </ul>
+      <h2>Where your information is stored</h2>
+      <p>All of it is stored only on your phone. Android cloud backup and device-to-device transfer are turned off for Quotehand, so your data is not copied to Google's backup servers by the app.</p>
+      <h2>Photos</h2>
+      <p>Location data (GPS) is removed from photos before they are placed in a PDF.</p>
+      <h2>Sharing PDFs and files</h2>
+      <p>When you send a quote, invoice or receipt, or export a file, it leaves your phone through the app you choose (for example email or messaging). That app's own privacy policy then applies. Quotehand does not send anything on its own.</p>
+      <h2>Encrypted backup (optional)</h2>
+      <p>You can create a backup file protected by a password you choose. It is encrypted with AES-256-GCM using a key derived from your password (PBKDF2-SHA256). We never see your password and cannot recover it. You decide where the backup file is kept.</p>
+      <h2>Subscription and purchases</h2>
+      <p>The subscription and free trial are processed by Google Play. Quotehand never sees or stores your payment details. Google Play tells the app your purchase and subscription status so it can unlock features.</p>
+      <h2>Network use</h2>
+      <p>The app's only network use is Google Play Billing, for purchases and subscription status. This is handled by Google under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>, and Google's billing library may send Google its own diagnostic information. Quotehand itself has no server and sends your business data nowhere.</p>
+      <h2 id="waitlist">Website launch emails (not the app)</h2>
+      <p>If you email us from this website to be told when Quotehand launches, we receive your email address and message at our support inbox (quotehandsupport@gmail.com, a Gmail account). We use your address only to tell you about the launch, never sell or share it, and delete it within 30 days after the launch announcement, or sooner if you ask.</p>
+      <h2>Data sharing and third parties</h2>
+      <p>We do not sell your data and do not share it with advertisers, data brokers or any other third party. Quotehand has no advertising, analytics, crash-reporting or attribution SDKs.</p>
+      <h2>Your control over your data</h2>
+      <ul>
+        <li>Uninstalling Quotehand deletes its data from your phone. Any backup or exported files you made stay wherever you saved them.</li>
+        <li>If your subscription ends, nothing is deleted: you keep read-only access, can share finalized PDFs, record payments on finalized invoices, and export or back up your data.</li>
+      </ul>
+      <h2>Children's privacy</h2>
+      <p>Quotehand is a business tool intended for adults and is not directed at children. We do not knowingly collect information from children, and the app sends no personal data to us.</p>
+      <h2>Changes to this policy</h2>
+      <p>If this policy changes, the "Last updated" date at the top of this page will change. Any change to how your data is handled will be disclosed here first.</p>
+      <h2>Contact</h2>
+      <p>Quotehand is made by Northfell Digital. Questions about this policy can be sent to <a href="mailto:quotehandsupport@gmail.com">quotehandsupport@gmail.com</a>.</p>
+    </div>
+  </main>
+  <footer>Quotehand · Private by design · <a href="mailto:quotehandsupport@gmail.com">quotehandsupport@gmail.com</a> · Made by <a href="https://northfelldigital.com">Northfell Digital</a></footer>
+</body>
+</html>

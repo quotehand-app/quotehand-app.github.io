@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quotehand: Quotes and Invoices for Local Service Pros</title>
+  <link rel="canonical" href="https://quotehand-app.github.io/">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0A0F1A">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quotehand">
+  <meta property="og:url" content="https://quotehand-app.github.io/">
+  <meta property="og:title" content="Quotehand: Quotes and invoices for local service pros">
+  <meta property="og:description" content="Build professional quotes, turn them into invoices and get paid, all from your Android phone. No account, no cloud. Coming soon to Google Play.">
+  <meta property="og:image" content="https://quotehand-app.github.io/assets/og-quotehand-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quotehand logo, two hands holding a quote under a north star, next to the headline Quotes and invoices for local service pros">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Quotehand is an Android app for local service pros: quotes, invoices, payments and clients in one place. No account, no cloud. Your business data stays on your phone. Coming soon to Google Play.">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(assets/fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Orbitron';font-style:normal;font-display:swap;font-weight:400 900;src:url(assets/fonts/orbitron-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+<style>
+  :root{
+    --bg:#0A0F1A;
+    --panel:#121A2B;
+    --panel-2:#16203A;
+    --accent:#6F8FD0;
+    --accent-strong:#3E5FA3;   /* white text on this = 6.2:1 (WCAG AA) */
+    --accent-strong-hover:#33508C;
+    --accent-2:#A9C1F0;
+    --text:#FFFFFF;
+    --muted:#8A93A8;
+    --border:rgba(255,255,255,0.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+  }
+  h1,h2,h3,.wordmark{font-family:'Orbitron',sans-serif;}
+  h1,h2,h3{text-shadow:0 2px 28px rgba(10,15,26,0.95), 0 1px 3px rgba(10,15,26,0.9);}
+  section > .container > p, .section-head p, .lead{text-shadow:0 2px 16px rgba(10,15,26,0.8);}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{position:relative;z-index:1;padding:96px 0;}
+
+  /* Pinned Quotehand logo watermark (Jim, 2026-11-28): the logo is ALWAYS in the background on every page. Keep text contrast WCAG AA via the scrims below. */
+  .shield-watermark{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .shield-watermark img{
+    width:min(70vw,460px);
+    height:auto;
+    opacity:0.32;
+  }
+  .shield-watermark::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(10,15,26,0.15);
+    z-index:1;
+  }
+  .shield-watermark::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse at center, rgba(10,15,26,0) 0%, rgba(10,15,26,0.4) 68%, rgba(10,15,26,0.82) 100%);
+    z-index:1;
+  }
+
+  .page{position:relative;z-index:1;}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(8,12,21,0.97);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1180px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{
+    width:38px;height:38px;
+    flex-shrink:0;
+  }
+  .brand-mark img{width:100%;height:100%;object-fit:contain;}
+  .wordmark{font-weight:700;font-size:1.15rem;letter-spacing:0.5px;color:var(--text);}
+  .nav-links{display:flex;align-items:center;gap:32px;}
+  .nav-links a{font-size:0.92rem;color:var(--muted);transition:color 0.2s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    background:var(--accent-strong);color:#fff;padding:9px 18px;border-radius:999px;
+    font-size:0.88rem;font-weight:600;transition:background 0.2s, transform 0.2s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--accent-strong-hover);transform:translateY(-1px);}
+  .nav-links a.nav-cta,.nav-links a.nav-cta:hover{color:#fff;}
+  .nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer;}
+
+  @media (max-width:800px){
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;
+      background:#0B111D;
+      flex-direction:column;align-items:flex-start;gap:0;
+      border-bottom:1px solid var(--border);
+      visibility:hidden;opacity:0;pointer-events:none;
+      transition:opacity 0.2s ease;
+    }
+    .nav-links.open{visibility:visible;opacity:1;pointer-events:auto;}
+    .nav-links a{width:100%;padding:16px 24px;border-bottom:1px solid var(--border);}
+    .nav-links .nav-cta{margin:16px 24px;width:calc(100% - 48px);text-align:center;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:100px 0 60px;position:relative;overflow:visible;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--accent-2);font-size:0.8rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+    background:rgba(111,143,208,0.12);border:1px solid rgba(111,143,208,0.3);
+    padding:6px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.15;font-weight:700;
+    margin-bottom:22px;
+  }
+  .hero h1 span{color:var(--accent-2);}
+  .hero p.lead{
+    font-size:1.1rem;color:#C9D0DE;max-width:520px;margin-bottom:30px;
+  }
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:20px;}
+  .btn-primary{
+    display:inline-block;text-align:center;background:var(--accent-strong);color:#fff;padding:14px 28px;border-radius:999px;
+    font-weight:600;font-size:0.98rem;border:none;cursor:pointer;
+    transition:background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover{background:var(--accent-strong-hover);transform:translateY(-2px);}
+  .btn-ghost{
+    padding:14px 24px;border-radius:999px;border:1px solid var(--border);
+    color:var(--text);font-weight:600;font-size:0.98rem;transition:border-color 0.2s;
+  }
+  .btn-ghost:hover{border-color:var(--accent);}
+  .trust-line{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:0.88rem;}
+  .trust-line svg{flex-shrink:0;color:var(--accent-2);}
+
+  .hero-visual{
+    position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    min-height:380px;
+  }
+  .hero-phone{
+    position:relative;z-index:1;width:270px;background:#18233C;border:1px solid var(--border);
+    border-radius:30px;padding:8px;box-shadow:0 30px 60px -28px rgba(0,0,0,0.85);
+  }
+  .hero-phone img{width:100%;height:auto;border-radius:23px;aspect-ratio:720/1408;object-fit:cover;}
+  .hero-pair{display:flex;align-items:flex-end;justify-content:center;gap:14px;}
+  .hero-visual .mascot-wrap{width:170px;flex-shrink:0;margin-bottom:6px;}
+  .mascot-wrap{
+    position:relative;width:100%;max-width:420px;
+    animation:float 5s ease-in-out infinite;
+  }
+  .mascot-wrap img{width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(111,143,208,0.35));}
+  :focus-visible{outline:3px solid #A9C1F0;outline-offset:3px;border-radius:6px;}
+  .btn-primary:focus-visible,.nav-cta:focus-visible,.btn-ghost:focus-visible{border-radius:999px;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .mascot-wrap{animation:none;}
+    html .reveal{opacity:1;transform:none;transition:none;}
+    .btn-primary,.nav-cta,.feature-card{transition:none;}
+    .btn-primary:hover,.nav-cta:hover,.feature-card:hover{transform:none;}
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-16px);}
+  }
+  .mascot-caption{
+    text-align:center;color:var(--muted);font-size:0.82rem;margin-top:6px;
+    font-style:italic;
+  }
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{margin-top:20px;min-height:280px;}
+    .hero-phone{width:200px;}
+    .hero-visual .mascot-wrap{width:110px;}
+  }
+
+  /* ---------- Section headers ---------- */
+  .section-head{max-width:640px;margin:0 auto 56px;text-align:center;background:rgba(10,15,26,0.35);border-radius:20px;padding:18px 24px;backdrop-filter:blur(14px);}
+  .section-head .eyebrow{margin-bottom:16px;}
+  .section-head h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin-bottom:14px;line-height:1.25;}
+  .section-head p{color:var(--muted);font-size:1.02rem;}
+
+  /* ---------- How it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .step-card{
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:32px 26px;
+  }
+  .step-num{
+    width:36px;height:36px;border-radius:10px;background:rgba(111,143,208,0.15);
+    color:var(--accent-2);display:flex;align-items:center;justify-content:center;
+    font-family:'Orbitron',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:18px;
+  }
+  .step-card h3{font-size:1.08rem;margin-bottom:10px;font-weight:600;font-family:'Inter',sans-serif;}
+  .step-card p{color:var(--muted);font-size:0.94rem;}
+  @media (max-width:800px){.steps{grid-template-columns:1fr;}}
+
+  /* ---------- Features ---------- */
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .feature-card{
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:28px 24px;transition:border-color 0.2s, transform 0.2s;
+  }
+  .feature-card:hover{border-color:rgba(111,143,208,0.4);transform:translateY(-3px);}
+  .feature-icon{
+    width:42px;height:42px;border-radius:11px;background:rgba(111,143,208,0.15);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--accent-2);
+  }
+  .feature-card h3{font-size:1.02rem;margin-bottom:8px;font-weight:600;font-family:'Inter',sans-serif;}
+  .feature-card p{color:var(--muted);font-size:0.9rem;}
+  @media (max-width:900px){.feature-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.feature-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Trust / Privacy ---------- */
+  .trust-hero{
+    background:linear-gradient(135deg, rgba(111,143,208,0.16), rgba(18,26,43,0.9)),linear-gradient(rgba(12,17,29,0.88),rgba(12,17,29,0.88));
+    border:1px solid rgba(111,143,208,0.3);border-radius:20px;
+    padding:44px;margin-bottom:24px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;
+    backdrop-filter:blur(20px);
+  }
+  .trust-hero .badge-icon{
+    width:64px;height:64px;border-radius:16px;background:rgba(111,143,208,0.2);
+    display:flex;align-items:center;justify-content:center;color:var(--accent-2);flex-shrink:0;
+  }
+  .trust-hero h3{font-size:1.35rem;margin-bottom:10px;}
+  .trust-hero p{color:#CFD6E4;font-size:1rem;max-width:640px;}
+  @media (max-width:700px){.trust-hero{grid-template-columns:1fr;text-align:left;padding:30px;}}
+
+  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:56px;}
+  .trust-card{
+    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px;
+  }
+  .trust-card h4{font-size:0.98rem;margin-bottom:8px;font-weight:600;display:flex;align-items:center;gap:8px;}
+  .trust-card h4 svg{color:var(--accent-2);flex-shrink:0;}
+  .trust-card p{color:var(--muted);font-size:0.88rem;}
+  @media (max-width:900px){.trust-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.trust-grid{grid-template-columns:1fr;}}
+
+  .disclosure-panel{
+    background:var(--panel-2);border:1px solid var(--border);border-radius:var(--radius);
+    padding:36px;
+  }
+  .disclosure-panel h3{font-size:1.15rem;margin-bottom:16px;}
+  .disclosure-panel ul{list-style:none;display:flex;flex-direction:column;gap:14px;}
+  .disclosure-panel li{
+    display:flex;gap:12px;color:#C9D0DE;font-size:0.94rem;padding-left:0;
+  }
+  .disclosure-panel li svg{flex-shrink:0;margin-top:3px;color:var(--accent-2);}
+  .disclosure-panel .fine{color:var(--muted);font-size:0.85rem;margin-top:18px;}
+
+  /* ---------- Pricing ---------- */
+  .pricing-note{
+    text-align:center;color:var(--muted);font-size:0.95rem;max-width:560px;margin:0 auto 48px;
+  }
+  .price-free{
+    max-width:480px;margin:0 auto 64px;
+    background:linear-gradient(160deg, rgba(111,143,208,0.18), rgba(111,143,208,0.03));
+    border:1px solid rgba(111,143,208,0.4);border-radius:20px;padding:40px;
+  }
+  .price-badge{
+    display:inline-block;background:var(--accent-strong);color:#fff;font-size:0.72rem;font-weight:700;
+    letter-spacing:0.6px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:18px;
+  }
+  .price-free h3{font-size:1.5rem;margin-bottom:4px;}
+  .price-amount{font-family:'Orbitron',sans-serif;font-size:2.2rem;font-weight:700;margin:12px 0 20px;}
+  .price-amount span{font-size:0.95rem;font-family:'Inter',sans-serif;color:var(--muted);font-weight:400;}
+  .price-free ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:26px;}
+  .price-free li{display:flex;gap:10px;font-size:0.92rem;color:#DCE1EB;}
+  .price-free li svg{color:var(--accent-2);flex-shrink:0;margin-top:3px;}
+
+  .coming-later-head{text-align:center;max-width:600px;margin:0 auto 36px;}
+  .coming-later-head h3{font-size:1.3rem;margin-bottom:10px;}
+  .coming-later-head p{color:var(--muted);font-size:0.92rem;}
+
+  .plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:900px;margin:0 auto;}
+  .plan-card{
+    background:var(--panel);border:1px dashed rgba(255,255,255,0.15);border-radius:var(--radius);
+    padding:32px;opacity:0.88;
+  }
+  .planned-badge{
+    display:inline-block;background:rgba(255,255,255,0.08);color:#B4BCCB;
+    font-size:0.68rem;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;margin-bottom:16px;border:1px solid var(--border);
+  }
+  .plan-card h4{font-size:1.15rem;margin-bottom:4px;}
+  .plan-price{color:var(--accent-2);font-weight:600;font-size:0.95rem;margin-bottom:16px;}
+  .plan-card ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:14px;}
+  .plan-card li{color:var(--muted);font-size:0.88rem;display:flex;gap:8px;}
+  .plan-card li::before{content:"·";color:var(--accent);font-weight:700;}
+  .plan-fine{color:var(--muted);font-size:0.82rem;line-height:1.5;}
+  .plan-premium{max-width:900px;margin:24px auto 0;border-style:solid;border-color:rgba(111,143,208,0.5);opacity:1;}
+  @media (max-width:700px){.plan-grid{grid-template-columns:1fr;}}
+
+  .alacarte-note{
+    text-align:center;color:var(--muted);font-size:0.85rem;max-width:600px;margin:32px auto 0;
+    padding-top:24px;border-top:1px solid var(--border);
+  }
+
+  /* ---------- Waitlist ---------- */
+  .waitlist{
+    background:var(--panel-2);border:1px solid var(--border);border-radius:20px;
+    padding:52px;text-align:center;max-width:680px;margin:0 auto;
+  }
+  .waitlist h2{font-size:1.6rem;margin-bottom:12px;}
+  .waitlist p{color:var(--muted);margin-bottom:28px;}
+  .waitlist-form{display:flex;gap:10px;max-width:420px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+  .waitlist-form input{
+    flex:1;min-width:220px;padding:13px 16px;border-radius:999px;border:1px solid var(--border);
+    background:#0D1422;color:var(--text);font-size:0.94rem;
+  }
+  .waitlist-form input:focus{outline:none;border-color:var(--accent);}
+  .waitlist-msg{margin-top:16px;font-size:0.88rem;color:var(--accent-2);min-height:20px;}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--border);padding:48px 0 32px;}
+  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-bottom:32px;}
+  .footer-brand .brand{margin-bottom:12px;}
+  .footer-tagline{color:var(--muted);font-size:0.88rem;max-width:320px;}
+  .footer-links{display:flex;gap:48px;flex-wrap:wrap;}
+  .footer-col h5{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);margin-bottom:14px;}
+  .footer-col a{display:block;color:#C9D0DE;font-size:0.9rem;margin-bottom:10px;}
+  .footer-col a:hover{color:var(--text);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    padding-top:24px;border-top:1px solid var(--border);color:var(--muted);font-size:0.82rem;
+  }
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 28px; max-width: 1120px; margin: 0 auto; }
+.gallery figure { flex: 0 0 240px; margin: 0; }
+.gallery .shot { position: relative; background: #18233C; border: 1px solid var(--border); border-radius: 28px; padding: 8px; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.8); }
+.gallery .shot img { width: 100%; height: auto; border-radius: 21px; aspect-ratio: 720 / 1408; object-fit: cover; }
+.gallery .tag { display: inline-block; vertical-align: 2px; margin-left: 6px; background: var(--accent-strong); color: #fff; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; text-shadow: none; }
+.gallery figcaption { margin-top: 14px; font-size: 0.9rem; color: var(--muted); text-align: center; text-shadow: rgba(11, 14, 22, 0.9) 0px 1px 8px; }
+.gallery figcaption b { display: block; color: var(--text); font-size: 1rem; margin-bottom: 2px; }
+.gallery-note { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 28px; }
+@media (max-width: 600px) { .gallery { gap: 28px 14px; } .gallery figure { flex: 0 0 calc(50% - 7px); } .gallery .shot { border-radius: 20px; padding: 5px; } .gallery .shot img { border-radius: 15px; } .gallery .tag { font-size: 0.56rem; padding: 2px 6px; margin-left: 4px; } .gallery figcaption { font-size: 0.82rem; } }
+  .quinn-pair{display:flex;gap:18px;justify-content:center;}
+  .quinn-pair img{width:140px;height:140px;border-radius:50%;border:3px solid rgba(111,143,208,0.5);background:#fff;}
+  .quinn-quote{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin-top:18px;max-width:340px;text-align:center;font-size:0.98rem;}
+  .quinn-quote small{display:block;color:var(--muted);font-size:0.8rem;margin-top:6px;}
+  @media (max-width:900px){.quinn-pair img{width:104px;height:104px;}}
+</style>
+</head>
+<body>
+  <div class="shield-watermark" aria-hidden="true">
+    <img fetchpriority="high" src="assets/quotehand_logo.webp" alt="">
+  </div>
+  <div class="page">
+    <header>
+      <nav>
+        <a href="#top" class="brand">
+          <span class="brand-mark"><img src="assets/quotehand_mark.webp" alt="Quotehand logo"></span>
+          <span class="wordmark">QUOTEHAND</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+        <div class="nav-links" id="navLinks">
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#pricing">Pricing</a>
+          <a href="mailto:quotehandsupport@gmail.com?subject=Notify%20me%20when%20Quotehand%20launches&amp;body=Please%20email%20me%20when%20Quotehand%20is%20on%20Google%20Play." class="nav-cta">Get notified</a>
+        </div>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Coming soon to Google Play</span>
+            <h1>Quotes and invoices, <span>done on the job.</span></h1>
+            <p class="lead">Quotehand helps local service pros build professional quotes, turn them into invoices, and get paid, all from an Android phone. No account, no cloud. Your business data stays on your phone.</p>
+            <div class="hero-ctas">
+              <a href="mailto:quotehandsupport@gmail.com?subject=Notify%20me%20when%20Quotehand%20launches&amp;body=Please%20email%20me%20when%20Quotehand%20is%20on%20Google%20Play." class="btn-primary">Get notified when Quotehand launches</a>
+              <a href="#features" class="btn-ghost">See the features</a>
+            </div>
+            <div class="trust-line"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/></svg>No account. No cloud. No ads. No analytics.</div>
+          </div>
+          <div class="hero-visual">
+            <div class="quinn-pair">
+              <img src="assets/quinn_male.webp" width="320" height="320" alt="Quinn, the Quotehand tip guide (male)">
+              <img src="assets/quinn_female.webp" width="320" height="320" alt="Quinn, the Quotehand tip guide (female)">
+            </div>
+            <p class="quinn-quote">"Hi, I'm Quinn. Let's get your first quote out the door."<small>Pick the Quinn you like in the app.</small></p>
+          </div>
+        </div>
+      </section>
+      <section id="features">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Features</span>
+            <h2>From quote to paid, in one app.</h2>
+            <p>Built for contractors and local service businesses who quote on site.</p>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card reveal"><h3>Quotes in minutes</h3><p>Add line items or tap a saved trade preset. Tax and deposit are calculated for you, and you get a clean, professional PDF.</p></div><div class="feature-card reveal"><h3>Job photos on the quote</h3><p>Attach photos to show the work. Location data (GPS) is removed from photos before they go in the PDF.</p></div><div class="feature-card reveal"><h3>Customer acceptance</h3><p>Record when your customer accepts a quote, so you always know where each job stands.</p></div><div class="feature-card reveal"><h3>Quote to invoice in one tap</h3><p>Turn an accepted quote into an invoice in one tap, or send an Express Invoice without a quote.</p></div><div class="feature-card reveal"><h3>Payments and receipts</h3><p>Record payments as they come in and send receipts.</p></div><div class="feature-card reveal"><h3>Clients in one place</h3><p>Keep each client's details and history together.</p></div><div class="feature-card reveal"><h3>Your business on every PDF</h3><p>Your business details appear on every quote and invoice. Each finalized document keeps the details it was finalized with.</p></div><div class="feature-card reveal"><h3>Meet Quinn</h3><p>A built-in tip guide with short, on-device tips as you work. Pick the male or female Quinn. Quinn is a guide, not an AI assistant.</p></div><div class="feature-card reveal"><h3>Nothing is lost</h3><p>If your subscription ends you keep read-only access: view and share finalized PDFs, record payments on finalized invoices, and export or back up. Nothing is deleted.</p></div>
+          </div>
+        </div>
+      </section>
+      <section id="privacy">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Privacy</span>
+            <h2>Your business stays on your phone.</h2>
+          </div>
+          <div class="trust-hero reveal">
+            <div class="badge-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/></svg></div>
+            <div>
+              <h3>No account, no cloud, no ads, no analytics.</h3>
+              <p>Your quotes, invoices, clients and photos are stored on your phone. Quotehand has no sign-in and no Quotehand server. The app's only network use is Google Play Billing, for purchases and subscription status, handled by Google under Google's privacy policy.</p>
+            </div>
+          </div>
+          <div class="disclosure-panel reveal">
+            <h3>Backups you control</h3>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Make an optional encrypted backup file protected by your own password (AES-256). Only someone with your password can open it.</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Photo location data (GPS) is removed before photos go into a PDF.</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>PDFs and files leave your phone only when you choose to share them.</span></li>
+            </ul>
+            <p class="fine">Read the full <a href="privacy-policy.html" style="color:var(--accent-2);">Quotehand Privacy Policy</a>.</p>
+          </div>
+        </div>
+      </section>
+      <section id="pricing">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Pricing</span>
+            <h2>One plan. Everything included.</h2>
+          </div>
+          <div class="price-free reveal">
+            <span class="price-badge">14-day free trial</span>
+            <h3>Quotehand</h3>
+            <div class="price-amount">$9.99 <span>/ month</span></div>
+            <p style="color:var(--muted);margin:-10px 0 20px;">or $79.99 / year</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Unlimited quotes, invoices, clients and photos</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Professional PDFs with your business details</span></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg><span>Encrypted backup with your own password</span></li>
+            </ul>
+            <p class="plan-fine">Subscriptions and the free trial are handled by Google Play, which asks for a payment method. The paywall appears at your first PDF export or send; the Google Play trial begins only when you accept it there. Cancel anytime in Google Play.</p>
+          </div>
+        </div>
+      </section>
+      <section id="download">
+        <div class="container">
+          <div class="waitlist reveal">
+            <h2>Quotehand is coming soon</h2>
+            <p>Want to know the day it's on Google Play? Send us an email and we'll tell you when it launches.</p>
+            <a href="mailto:quotehandsupport@gmail.com?subject=Notify%20me%20when%20Quotehand%20launches&amp;body=Please%20email%20me%20when%20Quotehand%20is%20on%20Google%20Play." class="btn-primary">Get notified when Quotehand launches</a>
+            <p style="color:var(--muted);font-size:0.78rem;margin-top:22px;">Or write to <a href="mailto:quotehandsupport@gmail.com" style="color:var(--accent-2);">quotehandsupport@gmail.com</a>. We use your email only to tell you about the launch. <a href="privacy-policy.html#waitlist" style="color:var(--accent-2);">How we handle your email</a>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#top" class="brand">
+              <span class="brand-mark"><img src="assets/quotehand_mark.webp" alt="Quotehand logo"></span>
+              <span class="wordmark">QUOTEHAND</span>
+            </a>
+            <p class="footer-tagline">Quotes and invoices for local service pros. No account, no cloud. Your business data stays on your phone.</p>
+          </div>
+          <div class="footer-links">
+            <div class="footer-col"><h5>Product</h5><a href="#features">Features</a><a href="#pricing">Pricing</a></div>
+            <div class="footer-col"><h5>Trust</h5><a href="#privacy">Privacy</a><a href="privacy-policy.html">Privacy Policy</a></div>
+            <div class="footer-col"><h5>Contact</h5><a href="mailto:quotehandsupport@gmail.com">quotehandsupport@gmail.com</a><a href="https://northfelldigital.com" target="_blank" rel="noopener">Made by Northfell Digital</a></div>
+          </div>
+        </div>
+        <div class="footer-bottom"><span>&copy; 2026 Northfell Digital.</span><span>Android app · Coming soon to Google Play</span></div>
+      </div>
+    </footer>
+  </div>
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+</script>
+</body>
+</html>
